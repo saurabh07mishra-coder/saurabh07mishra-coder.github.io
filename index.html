@@ -54,7 +54,7 @@ nav ul a:hover{border-color:var(--orange)}
   margin:4px 0 14px;
 }
 /* filled crayon letters: solid Rubik underneath, scribble outline on top (same metrics) */
-.sc{position:relative;display:inline-block;color:var(--ink);--fill:var(--lime)}
+.sc{position:relative;display:inline-block;color:var(--ink);--fill:var(--lime);isolation:isolate}
 .sc::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;font-family:"Rubik",sans-serif;font-weight:800;color:var(--fill);transform:translate(3px,3px)}
 .sc.or{--fill:var(--orange)}
 .hero h1 .sc:nth-child(odd){transform:rotate(-3deg)}
@@ -122,6 +122,25 @@ section{position:relative;padding:110px 0 30px}
 @media (max-width:480px){.play span{width:54px;height:54px}.card h3{font-size:15px}.card p{font-size:13px}}
 
 /* long */
+/* channels */
+.reach{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:-18px 0 40px}
+.reach b{font-family:var(--display);font-weight:400;font-size:clamp(44px,6vw,72px);line-height:1}
+.reach > span{font-family:var(--hand);font-size:24px;color:var(--ink-2)}
+.channels{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media (max-width:1000px){.channels{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.channels{gap:14px}}
+.ch{position:relative;border:2.5px solid var(--ink);border-radius:18px;background:#FBF8F1;box-shadow:5px 5px 0 var(--ink);padding:22px 18px 20px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.ch:nth-child(4n+1){transform:rotate(-1.4deg);background:#EEF5D9} .ch:nth-child(4n+2){transform:rotate(1deg);background:#FDEBD0}
+.ch:nth-child(4n+3){transform:rotate(-.6deg);background:#FFF3C9} .ch:nth-child(4n+4){transform:rotate(1.4deg);background:#F4EEE4}
+.ch img{width:96px;height:96px;border-radius:50%;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);object-fit:cover;background:#000}
+.ch h3{font-family:var(--body);font-weight:700;font-size:20px;line-height:1.2;margin-top:14px}
+.ch .handle{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-top:2px;word-break:break-all}
+.ch .subs{font-family:var(--display);font-size:46px;line-height:1;margin-top:14px}
+.ch .subs-l{font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;color:var(--ink-2)}
+.ch .vids{font-size:14px;color:var(--ink-2);margin-top:8px}
+.ch .btn{margin-top:auto;font-size:12px;padding:8px 12px}
+.ch .vids{margin-bottom:16px}
+@media (max-width:420px){.ch{padding:16px 10px}.ch img{width:72px;height:72px}.ch h3{font-size:16px}.ch .subs{font-size:36px}}
 .longs{display:grid;gap:56px}
 .long{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:center}
 .long:nth-child(even){grid-template-columns:1fr 1.5fr}
@@ -195,6 +214,7 @@ footer{border-top:3px solid var(--ink);padding:22px 0;font-family:var(--mono);fo
   <nav>
     <a class="logo" href="#">saurabh.</a>
     <ul>
+      <li><a href="#channels">Channels</a></li>
       <li><a href="#shorts">Short form</a></li>
       <li><a href="#long">Long form</a></li>
       <li><a href="#story">Story</a></li>
@@ -242,10 +262,21 @@ footer{border-top:3px solid var(--ink);padding:22px 0;font-family:var(--mono);fo
 </div>
 
 <div class="wrap">
+  <section id="channels">
+    <svg class="doodle spin" style="width:58px;right:3%;top:64px"><use href="#spiral"/></svg>
+    <div class="sec-head reveal">
+      <span class="num">01</span>
+      <h2><span class="sc" data-t="Channels I've run">Channels I've run</span></h2>
+      <span class="note">as post-production manager</span>
+    </div>
+    <div class="reach reveal"><b id="reachTotal"></b><span>subscribers across 4 YouTube channels</span></div>
+    <div class="channels reveal" id="channelGrid"></div>
+  </section>
+
   <section id="shorts">
     <svg class="doodle wob" style="width:46px;right:2%;top:70px"><use href="#star"/></svg>
     <div class="sec-head reveal">
-      <span class="num">01</span>
+      <span class="num">02</span>
       <h2><span class="sc" data-t="Short form">Short form</span></h2>
       <span class="note">built to stop the thumb</span>
     </div>
@@ -255,7 +286,7 @@ footer{border-top:3px solid var(--ink);padding:22px 0;font-family:var(--mono);fo
   <section id="long">
     <svg class="doodle spin" style="width:60px;left:-10px;top:60px"><use href="#spiral"/></svg>
     <div class="sec-head reveal">
-      <span class="num">02</span>
+      <span class="num">03</span>
       <h2><span class="sc" data-t="Long form">Long form</span></h2>
       <span class="note">20–30 min docs. Here's the hook.</span>
     </div>
@@ -264,7 +295,7 @@ footer{border-top:3px solid var(--ink);padding:22px 0;font-family:var(--mono);fo
 
   <section id="story">
     <div class="sec-head reveal">
-      <span class="num">03</span>
+      <span class="num">04</span>
       <h2><span class="sc" data-t="The story">The story</span></h2>
     </div>
     <div class="story">
@@ -285,7 +316,7 @@ footer{border-top:3px solid var(--ink);padding:22px 0;font-family:var(--mono);fo
   <section id="stack">
     <svg class="doodle wob" style="width:50px;right:6%;top:90px"><use href="#star"/></svg>
     <div class="sec-head reveal">
-      <span class="num">04</span>
+      <span class="num">05</span>
       <h2><span class="sc" data-t="The stack">The stack</span></h2>
       <span class="note">human taste, AI speed</span>
     </div>
@@ -295,7 +326,7 @@ footer{border-top:3px solid var(--ink);padding:22px 0;font-family:var(--mono);fo
 
   <section id="off">
     <div class="sec-head reveal">
-      <span class="num">05</span>
+      <span class="num">06</span>
       <h2><span class="sc" data-t="Off screen">Off screen</span></h2>
     </div>
     <div class="off reveal">
@@ -332,6 +363,12 @@ footer{border-top:3px solid var(--ink);padding:22px 0;font-family:var(--mono);fo
 
 <script>
 /* ─── Edit your work here ─────────────────────────────────── */
+const CHANNELS = [
+  { img:"media/ch1.jpg", name:"Breakdown",      handle:"@breakdownbyaeos", subs:"160K",  n:160000,  videos:"243 videos", url:"https://www.youtube.com/@breakdownbyaeos" },
+  { img:"media/ch2.jpg", name:"Sandeep Swadia", handle:"@SandeepSwadia",   subs:"1.75M", n:1750000, videos:"484 videos", url:"https://www.youtube.com/@SandeepSwadia" },
+  { img:"media/ch3.jpg", name:"Tim Luong",      handle:"@TimothyLuong_",   subs:"14.4K", n:14400,   videos:"418 videos", url:"https://www.youtube.com/@TimothyLuong_" },
+  { img:"media/ch4.jpg", name:"Isabelle Fox",   handle:"@isabellefox",     subs:"56.3K", n:56300,   videos:"3K videos",  url:"https://www.youtube.com/@isabellefox" },
+];
 const SHORTS = [
   { src:"media/short1", title:"What the Indian Luxury Consumer Wants in 2024", line:"India's luxury boom, cut fast with collage-style graphics.", tag:"Breakdown · Reel" },
   { src:"media/short2", title:"Inside India's ₹67,000 Cr Cola War",            line:"Brand-war energy with punchy kinetic type.",                    tag:"Breakdown · Reel" },
@@ -351,6 +388,18 @@ const PROMPTS = [
 ];
 const TICKER = ["<b>LATEST</b> Saurabh joins The Rundown AI","3 yrs at Breakdown by Aeos: editor → Creative Director","<b>NEW</b> showreel 2026 is live","short form · long form · motion graphics","AI-assisted edit pipelines","<b>OPEN</b> to stories worth cutting"];
 /* ──────────────────────────────────────────────────────────── */
+
+document.getElementById("channelGrid").innerHTML = CHANNELS.map(c => `
+  <article class="ch">
+    <img src="${c.img}" alt="${c.name} channel avatar" loading="lazy">
+    <h3>${c.name}</h3><span class="handle">${c.handle}</span>
+    <span class="subs"><span class="sc" data-t="${c.subs}">${c.subs}</span></span><span class="subs-l">subscribers</span>
+    <span class="vids">${c.videos}</span>
+    <a class="btn" href="${c.url}" target="_blank" rel="noopener">Visit channel ↗</a>
+  </article>`).join("");
+const total = CHANNELS.reduce((a, c) => a + c.n, 0);
+const totalTxt = (total >= 1e6 ? (Math.floor(total / 1e5) / 10) + "M" : Math.round(total / 1e3) + "K") + "+";
+document.getElementById("reachTotal").innerHTML = `<span class="sc or" data-t="${totalTxt}">${totalTxt}</span>`;
 
 const playIcon = '<span><svg width="30" height="30"><use href="#pi"/></svg></span>';
 document.getElementById("shortGrid").innerHTML = SHORTS.map(s => `
